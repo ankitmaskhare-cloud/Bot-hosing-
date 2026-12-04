@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: mr-king-bot-hosting
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PANEL_ACCESS_KEY
+        generateValue: true
+      - key: TOKEN_ENCRYPTION_KEY
+        generateValue: true
+      - key: DATA_DIR
+        value: /tmp/mr-king-data
